@@ -1,0 +1,44 @@
+{
+  "manifest_version": 3,
+  "name": "PSFX – Showdown Visual Mod",
+  "version": "2.6.9",
+  "description": "Weather and terrain visuals, safe opponent-side live viewpoint while your submitted choice is waiting, replay viewpoint switching, type move animations, speed badges and rank badges for Pokémon Showdown.",
+  "icons": {
+    "48": "icon48.png",
+    "128": "icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://play.pokemonshowdown.com/*",
+        "https://*.psim.us/*"
+      ],
+      "js": [
+        "base.js"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://play.pokemonshowdown.com/*",
+        "https://*.psim.us/*"
+      ],
+      "js": [
+        "psfx.js"
+      ],
+      "run_at": "document_idle",
+      "world": "MAIN"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "sprites/*.png"
+      ],
+      "matches": [
+        "https://play.pokemonshowdown.com/*",
+        "https://*.psim.us/*"
+      ]
+    }
+  ]
+}
